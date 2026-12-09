@@ -14,8 +14,26 @@ public class PrincipalView extends JFrame {
 
         JTabbedPane tabs = new JTabbedPane();
 
+        // =========================
         // PANEL EVENTOS
+        // =========================
+
         JPanel eventos = new JPanel(null);
+
+        ImageIcon logo = new ImageIcon(
+                getClass().getResource("/imagenes/logo.png"));
+
+        Image logoEscalado =
+                logo.getImage().getScaledInstance(
+                        180, 60,
+                        Image.SCALE_SMOOTH);
+
+        JLabel lblLogo = new JLabel(
+                new ImageIcon(logoEscalado));
+
+        lblLogo.setBounds(20, 10, 180, 60);
+
+        eventos.add(lblLogo);
 
         JLabel tituloEventos =
                 new JLabel("PRÓXIMOS CONCIERTOS");
@@ -28,46 +46,92 @@ public class PrincipalView extends JFrame {
 
         eventos.add(tituloEventos);
 
-        JLabel lbl1 =
-                new JLabel("SHAKIRA",
-                        SwingConstants.CENTER);
+        String[] imagenes = {
+    "/imagenes/shakira.jpg",
+    "/imagenes/coldplay.jpg",
+    "/imagenes/karol g.jpg"
+};
 
-        lbl1.setBorder(
-                BorderFactory.createLineBorder(
-                        new Color(231, 71, 145), 2));
+        final int[] indice = {0};
 
-        lbl1.setBounds(100, 100, 180, 200);
+        ImageIcon iconoInicial = new ImageIcon(
+                getClass().getResource(imagenes[0]));
 
-        eventos.add(lbl1);
+        Image imagenInicial =
+                iconoInicial.getImage().getScaledInstance(
+                        400, 250,
+                        Image.SCALE_SMOOTH);
 
-        JLabel lbl2 =
-                new JLabel("COLDPLAY",
-                        SwingConstants.CENTER);
+        JLabel lblImagen =
+                new JLabel(new ImageIcon(imagenInicial));
 
-        lbl2.setBorder(
-                BorderFactory.createLineBorder(
-                        new Color(231, 71, 145), 2));
+        lblImagen.setBounds(250, 100, 400, 250);
 
-        lbl2.setBounds(350, 100, 180, 200);
+        eventos.add(lblImagen);
 
-        eventos.add(lbl2);
+        JButton btnAnterior =
+                new JButton("Anterior");
 
-        JLabel lbl3 =
-                new JLabel("KAROL G",
-                        SwingConstants.CENTER);
+        btnAnterior.setBounds(120, 200, 100, 35);
 
-        lbl3.setBorder(
-                BorderFactory.createLineBorder(
-                        new Color(231, 71, 145), 2));
+        eventos.add(btnAnterior);
 
-        lbl3.setBounds(600, 100, 180, 200);
+        JButton btnSiguiente =
+                new JButton("Siguiente");
 
-        eventos.add(lbl3);
+        btnSiguiente.setBounds(680, 200, 100, 35);
 
+        eventos.add(btnSiguiente);
+
+        btnAnterior.addActionListener(e -> {
+
+            indice[0]--;
+
+            if (indice[0] < 0) {
+                indice[0] = imagenes.length - 1;
+            }
+
+            ImageIcon icono =
+                    new ImageIcon(
+                            getClass().getResource(
+                                    imagenes[indice[0]]));
+
+            Image img =
+                    icono.getImage().getScaledInstance(
+                            400, 250,
+                            Image.SCALE_SMOOTH);
+
+            lblImagen.setIcon(
+                    new ImageIcon(img));
+        });
+
+        btnSiguiente.addActionListener(e -> {
+
+            indice[0]++;
+
+            if (indice[0] >= imagenes.length) {
+                indice[0] = 0;
+            }
+
+            ImageIcon icono =
+                    new ImageIcon(
+                            getClass().getResource(
+                                    imagenes[indice[0]]));
+
+            Image img =
+                    icono.getImage().getScaledInstance(
+                            400, 250,
+                            Image.SCALE_SMOOTH);
+
+            lblImagen.setIcon(
+                    new ImageIcon(img));
+        });
+
+        // =========================
         // PANEL COMPRA
+        // =========================
 
-        JPanel compra = new JPanel();
-        compra.setLayout(null);
+        JPanel compra = new JPanel(null);
 
         JLabel lblNombre = new JLabel("Nombre:");
         lblNombre.setBounds(30, 30, 100, 25);
@@ -85,9 +149,9 @@ public class PrincipalView extends JFrame {
         lblEvento.setBounds(30, 110, 100, 25);
 
         String[] eventosLista = {
-            "Shakira",
-            "Coldplay",
-            "Karol G"
+                "Shakira",
+                "Coldplay",
+                "Karol G"
         };
 
         JComboBox<String> cbEvento =
@@ -95,29 +159,25 @@ public class PrincipalView extends JFrame {
 
         cbEvento.setBounds(130, 110, 180, 25);
 
-        JLabel lblCantidad =
-                new JLabel("Boletas:");
-
+        JLabel lblCantidad = new JLabel("Boletas:");
         lblCantidad.setBounds(30, 150, 100, 25);
 
-        SpinnerNumberModel modelo =
-                new SpinnerNumberModel(
-                        1, 1, 3, 1);
-
         JSpinner spCantidad =
-                new JSpinner(modelo);
+                new JSpinner(
+                        new SpinnerNumberModel(
+                                1, 1, 3, 1));
 
         spCantidad.setBounds(130, 150, 60, 25);
 
         JRadioButton rbDebito =
                 new JRadioButton("Débito");
 
-        rbDebito.setBounds(30, 210, 90, 25);
+        rbDebito.setBounds(30, 210, 100, 25);
 
         JRadioButton rbCredito =
                 new JRadioButton("Crédito");
 
-        rbCredito.setBounds(130, 210, 90, 25);
+        rbCredito.setBounds(130, 210, 100, 25);
 
         ButtonGroup grupo =
                 new ButtonGroup();
@@ -179,7 +239,6 @@ public class PrincipalView extends JFrame {
                             spCantidad.getValue().toString());
 
             int precio = 150000;
-
             int total = cantidad * precio;
 
             areaResumen.setText(
@@ -199,7 +258,9 @@ public class PrincipalView extends JFrame {
             );
         });
 
-        // PANEL CERRAR SESION
+        // =========================
+        // CERRAR SESION
+        // =========================
 
         JPanel cerrar = new JPanel();
 
